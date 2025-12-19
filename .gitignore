@@ -1,0 +1,13 @@
+# ROS 2 standard ignore list
+build/
+install/
+log/
+.vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Temporary
+*~
+*.swp
