@@ -195,9 +195,14 @@ def main(args=None):
             
             if node.next_target is not None:
                 target = node.next_target
-                node.next_target = None # 清除標記，避免重複執行
-                node.move_to_joints(target)
-                node.get_logger().info('動作完成，等待下一個指令...')
+                node.get_logger().info(f'>>> MAIN LOOP: Preparing to move to {target}')
+                node.next_target = None # 清除標記
+                
+                success = node.move_to_joints(target)
+                if success:
+                    node.get_logger().info('>>> MAIN LOOP: Move SUCCESS. Waiting next...')
+                else:
+                    node.get_logger().error('>>> MAIN LOOP: Move FAILED.')
 
     except KeyboardInterrupt:
         pass
